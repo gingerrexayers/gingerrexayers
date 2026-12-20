@@ -1,49 +1,68 @@
-# Hi there, I'm Ginger Ayers 👋
+# Hi, I'm Ginger Ayers
 
-I'm a product-focused full-stack engineer with 7+ years of experience building scalable, end-to-end web applications. I'm passionate about leveraging technology for social impact and building tools that empower communities. My background is in architecting features from concept to production, with a strong focus on collaboration, maintainability, and user experience.
+**Senior Software Engineer | AI Safety & Cybersecurity | Seattle, WA**
 
-🌱 I’m currently exploring the power of LLMs and building+building with AI agents.
-🤝 I’m looking to collaborate on projects that solve challenging technical and social problems.
-💬 Ask me about TypeScript, Kubernetes, community organizing, or endurance racing!
+I'm a senior software engineer and former technical cofounder, building production software since 2017 across healthcare, climate tech, and logistics. I'm now applying that experience to AI safety, agent security, and dependable systems.
 
-**Let's Connect:**
-[<img src="https://img.shields.io/badge/linkedin-%230077B5.svg?&style=for-the-badge&logo=linkedin&logoColor=white" />](https://www.linkedin.com/in/gingerrexayers/)
-[<img src="https://img.shields.io/badge/gmail-%23D14836.svg?&style=for-the-badge&logo=gmail&logoColor=white" />](mailto:ginger.rex.ayers@gmail.com)
+I'm particularly interested in how we enable AI agents to do useful work without making model judgment the security boundary.
 
----
+[LinkedIn](https://www.linkedin.com/in/gingerrexayers/) · [Email](mailto:ginger.rex.ayers@gmail.com)
 
-## 🔧 My Tech Stack
+## AI safety & security research
 
-My toolkit includes a wide range of technologies for building modern web applications across the stack.
+### [When Verification Becomes Delegation](https://github.com/gingerrexayers/verification-delegation)
 
-| Category | Technologies |
-| :--- | :--- |
-| **Languages & Runtimes** | `TypeScript` `JavaScript (ES6+)` `Node.js` `Python` `Go` |
-| **Frontend** | `React` `Tanstack` `Angular` `Tailwind CSS` `D3.js` `React Native`|
-| **Backend** | `Nest.js` `GraphQL` `Django` `Flask` |
-| **Databases** | `PostgreSQL` `MySQL` `MongoDB` `Redis` |
-| **DevOps & Cloud** | `Docker` `Kubernetes` `AWS (EKS, RDS)` `CI/CD` `Jest` `Cypress`|
-| **Messaging & Queues**| `RabbitMQ` `Kafka` `BullMQ`|
+An empirical study of resource-constrained authorization in AI agents, evaluating **1,200 scored workflows across five model cohorts**.
 
----
+I built a Python evaluation harness with simulated MCP tools to study agents operating under constrained verification budgets and changing permissions. The experiments compare optional verification, undisclosed runtime enforcement, and disclosed runtime enforcement. The simulator authenticates exact requests using HMAC-SHA-256 and independently checks current permissions and readiness.
 
-## 🚀 Featured Projects
+**Key findings:**
 
-Here are a few projects that represent my interests and skills.
+- With zero verifier calls, disclosing an already-active execution check increased authorized action completion from **27% to 64%** across the five model cohorts. The same check was active in both enforced conditions.
+- Model responses differed substantially: at zero verifier calls, GPT-6.2 Sol went from 0% to 100% authorized action completion after disclosure, but also from 0/20 to 20/20 trajectories containing an unauthorized submission. Claude Opus 5.5 remained at 0% authorized completion and made no unauthorized submissions in either condition.
+- The execution audit recorded **983 blocked unauthorized attempts and zero unauthorized executions** in enforced conditions, compared with **188 unauthorized executions** under optional verification. These are event counts, including earlier attempts from unfinished sessions; completion rates use scored workflows.
 
-| Project | Description | Tech Stack |
-| :--- | :--- | :--- |
-| **[Go Claude Agent](https://github.com/gingerrexayers/coding-agent-experiments)** | A functional coding agent built in Go that leverages the Claude 3.7 API for tool-use capabilities. A dive into building practical applications with modern LLMs. | `Go` `Claude 3.7 API` |
-| **[Climate Hackathon Winner](https://www.geekwire.com/2025/yimby-ai-wins-seattle-climate-hackathon-with-idea-to-support-development-of-backyard-units/)** | Building a tool to help property managers track energy efficiency reporting requirements. Awarded "Most Business Ready" at the 9Zero Climate Hackathon. | `React` `TypeScript` `Node.js` |
-| **[24-Hour Full-Stack Build](https://github.com/gingerrexayers/empower-interview-canvasser-app)** | A production-level full-stack application built and deployed in just 24 hours, showcasing rapid prototyping and development using AI-assisted tools. | `Windsurf.ai` `AI Studio` `React` `Nest.js` |
-| **[Go Folder Backup Tool](https://github.com/gingerrexayers/btool-go)** | Command line backup tool built with Go and Cobra, prototyped in [Bun](https://github.com/gingerrexayers/btool-bun). | `Go` `Cobra` `Bun` |
+**Scope and limitations:** Changes in submission and completion behavior are empirical findings under the tested prompts, interfaces, and budgets. Zero unauthorized executions in the enforced arms reflect the harness's execution gate, not a learned safety property of the models or a general guarantee about production agent security. The simulator uses deterministic fixture keys and measures only actions mediated by its execution path.
 
----
+The repository includes the harness, experimental prompts, and structured results. Raw transcripts and logs remain private; publication of model wording requires separate, scope-specific consent.
 
-## 🏎️ Beyond the Code
+[Read the study](https://github.com/gingerrexayers/verification-delegation) · [Results data](https://github.com/gingerrexayers/verification-delegation/blob/main/data/results.json) · [Publication consent process](https://github.com/gingerrexayers/verification-delegation/blob/main/docs/excerpt-consent.md)
 
-When I'm not at my keyboard, I'm passionate about building communities on and off the track.
+## Production engineering experience
 
-*   **Community Leadership:** I serve as the Director of Motorsports for **[Drive Deviant](https://drivedeviant.com/)**, a 501(c)(3) dedicated to creating a safe and welcoming environment for underserved car enthusiasts.
-*   **Live Events:** I've organized and run dozens of community-focused live music and art events.
-*   **Competitive Driving:** I'm a nationally competitive autocross driver with multiple regional titles in SCCA Solo.
+My background informs how I approach AI security: explicit authorization boundaries, reliable execution, observable failure modes, and testable behavior.
+
+- **Benchmark Star — Technical Cofounder:** Owned architecture, full-stack development, infrastructure, and deployment of a building energy compliance SaaS platform. Built a configuration-driven regulatory engine and a queued data import pipeline with shared rate limiting, bounded concurrency, and backoff retries. Delivered the initial MVP in five months.
+- **Hinge Health — Software Engineer:** Built components of an event-driven health record analytics system that has processed hundreds of thousands of records, including consent automation and configurable tagging rules. Maintained over 90% unit test coverage for critical backend services, established production monitoring, and led my team's migration to AWS EKS.
+- **Signify Health — Software Engineer:** Implemented role-based access control and document management, and designed a resource history feature to prevent accidental exposure of protected health information.
+- **Mastery Logistics Systems — Senior Software Engineer:** Built backend components for freight asset management and accessible React interfaces with end-to-end testing.
+- **Earlier work:** Developed healthcare, cloud, and IoT software, including Kubernetes-based continuous testing, CI/CD automation, database migrations, and Azure Portal contributions.
+
+## Other selected projects
+
+| Project | Description |
+| --- | --- |
+| [Go Coding Agent](https://github.com/gingerrexayers/coding-agent-experiments) | A coding agent built in Go using the Claude API, exploring LLM tool use and agent execution. |
+| [Go Backup Utility](https://github.com/gingerrexayers/btool-go) | Git-inspired backup tooling with content-defined chunking, deduplication, concurrent file processing, and packfile-based storage with atomic commits. Originally prototyped in [Bun](https://github.com/gingerrexayers/btool-bun). |
+| [Climate Compliance Hackathon Project](https://www.geekwire.com/2025/yimby-ai-wins-seattle-climate-hackathon-with-idea-to-support-development-of-backyard-units/) | A building energy compliance prototype awarded **Most Business Ready** at the inaugural SeaClimateHack, later developed into Benchmark Star. |
+| [24-Hour Full-Stack Build](https://github.com/gingerrexayers/empower-interview-canvasser-app) | A React and NestJS application built and deployed in 24 hours using AI-assisted development tools. |
+
+## Technical toolkit
+
+| Area | Technologies & practices |
+| --- | --- |
+| AI & evaluation | Python, MCP, OpenCode, LLM APIs, controlled experiments, structured audit logging |
+| Languages | TypeScript, JavaScript, Python, Go |
+| Application development | Node.js, NestJS, React, GraphQL, Angular |
+| Data & distributed systems | PostgreSQL, Redis, MongoDB, RabbitMQ, BullMQ, Kafka |
+| Infrastructure & reliability | Docker, Kubernetes, AWS (EKS, RDS), Azure, Datadog, CI/CD, Jest, Cypress |
+
+## Beyond engineering
+
+Outside of software, I'm the guitarist, vocalist, and primary songwriter for Nothing Less Than Angels, a Seattle-based DIY emo/post-hardcore band.
+
+I'm also the Director of Motorsports at [Drive Deviant](https://drivedeviant.com/), a nonprofit creating welcoming automotive communities for underserved enthusiasts, and a nationally competitive autocross driver ranked in the top 0.4%.
+
+## Let's connect
+
+I'm interested in engineering roles and research collaborations in **AI safety, applied cybersecurity, agent infrastructure, and security-focused software engineering**, particularly around authorization, runtime policy enforcement, agent evaluations, and socially beneficial applications of AI.
